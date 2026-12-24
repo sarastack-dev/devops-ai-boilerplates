@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    container_name: colab-fastapi-api
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:-}
+      MODEL_NAME: ${MODEL_NAME:-demo-classifier-v1}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8000}:8000"
+    command:
+      - "uvicorn"
+      - "app.main:app"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--log-level"
+      - "${LOG_LEVEL:-info}"
